@@ -1,0 +1,39 @@
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0F0F0F 0%, #1a0a0a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.diya-container {
+  margin-bottom: 2rem;
+}
+
+.diya {
+  font-size: 5rem;
+  filter: drop-shadow(0 0 20px rgba(255, 140, 66, 0.6));
+}
+
+.loading-text {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.loading-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #FF8C42, #FFD700, #FF6B9D);
+  border-radius: 2px;
+  max-width: 300px;
+  margin: 0 auto;
+}

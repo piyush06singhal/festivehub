@@ -1,0 +1,226 @@
+.diya-catch-game {
+  background: linear-gradient(135deg, rgba(255, 140, 66, 0.1), rgba(255, 215, 0, 0.05));
+  border: 3px solid rgba(255, 140, 66, 0.4);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(255, 140, 66, 0.3);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.game-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(15, 15, 15, 0.6);
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 140, 66, 0.3);
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  color: #FFD700;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.game-area-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.game-area {
+  height: 500px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 3px solid rgba(255, 140, 66, 0.4);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.game-start-screen,
+.game-over-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(15, 15, 15, 0.98);
+  padding: 3rem;
+  border-radius: 20px;
+  border: 3px solid rgba(255, 140, 66, 0.5);
+  z-index: 100;
+  min-width: 350px;
+  max-width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.game-start-screen h3,
+.game-over-screen h3 {
+  font-size: 2.5rem;
+  color: #FFD700;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.game-start-screen p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-rules {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  text-align: left;
+}
+
+.game-rules li {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 140, 66, 0.2);
+}
+
+.start-btn,
+.restart-btn {
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, #FF8C42, #FFD700);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 140, 66, 0.4);
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+  box-shadow: 0 6px 30px rgba(255, 140, 66, 0.6);
+}
+
+.final-score {
+  font-size: 2rem;
+  color: #FF8C42;
+  margin: 1.5rem 0;
+  font-weight: 700;
+}
+
+.new-record {
+  color: #FFD700;
+  font-size: 1.5rem;
+  font-weight: 700;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.falling-diya {
+  position: absolute;
+  font-size: 3rem;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 0 10px rgba(255, 140, 66, 0.8));
+  pointer-events: none;
+  z-index: 10;
+}
+
+.falling-diya.golden {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+  animation: sparkle 0.5s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(10deg); }
+}
+
+.falling-diya.caught {
+  animation: catchAnimation 0.5s ease-out;
+}
+
+@keyframes catchAnimation {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.basket {
+  position: absolute;
+  bottom: 5%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  filter: drop-shadow(0 0 15px rgba(255, 140, 66, 0.6));
+  transition: left 0.1s ease-out;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.game-instructions {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 140, 66, 0.1);
+  border-radius: 10px;
+}
+
+.game-instructions p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .game-area {
+    height: 400px;
+  }
+
+  .game-start-screen,
+  .game-over-screen {
+    min-width: 280px;
+    padding: 2rem;
+  }
+
+  .game-start-screen h3,
+  .game-over-screen h3 {
+    font-size: 2rem;
+  }
+
+  .falling-diya {
+    font-size: 2.5rem;
+  }
+
+  .falling-diya.golden {
+    font-size: 3rem;
+  }
+
+  .basket {
+    font-size: 3rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+}

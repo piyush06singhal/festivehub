@@ -1,0 +1,191 @@
+.rangoli-container {
+  min-height: 100vh;
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #1a0a1a 0%, #0F0F0F 100%);
+}
+
+.rangoli-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.rangoli-3d {
+  height: 650px;
+  background: radial-gradient(circle at center, rgba(255, 140, 66, 0.1) 0%, rgba(15, 15, 15, 0.9) 100%);
+  border: 3px solid rgba(255, 140, 66, 0.4);
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(255, 140, 66, 0.3);
+}
+
+
+
+.rangoli-controls {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(255, 107, 157, 0.15));
+  border: 3px solid rgba(139, 92, 246, 0.4);
+  border-radius: 25px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+}
+
+.controls-title {
+  font-size: 2.2rem;
+  color: #FFD700;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.control-group {
+  margin-bottom: 2rem;
+}
+
+.control-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.label-icon {
+  font-size: 1.3rem;
+}
+
+.control-select {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(15, 15, 15, 0.9);
+  border: 2px solid rgba(255, 140, 66, 0.3);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-select:hover {
+  border-color: #FF8C42;
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 20px rgba(255, 140, 66, 0.3);
+}
+
+.color-preview {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.color-preview span {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.color-preview span:hover {
+  transform: scale(1.1);
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.control-btn {
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.generate {
+  background: linear-gradient(135deg, #FF8C42, #FFD700);
+  color: white;
+}
+
+.download {
+  background: linear-gradient(135deg, #00CED1, #1E90FF);
+  color: white;
+}
+
+.undo {
+  background: linear-gradient(135deg, #8B5CF6, #FF6B9D);
+  color: white;
+}
+
+.clear {
+  background: linear-gradient(135deg, #FF4500, #FF6347);
+  color: white;
+}
+
+.rangoli-info {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(255, 140, 66, 0.1);
+  border-left: 4px solid #FF8C42;
+  border-radius: 10px;
+}
+
+.info-text {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .rangoli-content {
+    grid-template-columns: 1fr;
+  }
+
+  .rangoli-3d {
+    height: 500px;
+  }
+
+  .rangoli-controls {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .rangoli-3d {
+    height: 400px;
+  }
+
+  .control-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-title {
+    font-size: 1.8rem;
+  }
+}
